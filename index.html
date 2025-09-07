@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+</head>
+<style>
+
+        @font-face {
+        font-family: "MyCustomFont"; /* Choose a descriptive name for your font family */
+        src: url("./digital-7.ttf") format("truetype"); /* Specify the path to your .ttf file and its format */
+        /* Optional: Add font-weight and font-style if your font has variations */
+        /* font-weight: normal; */
+        /* font-style: normal; */
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+    .main-container {
+        background-color: black;
+        height: 300px;
+        width: 500px;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .dateAndTime {
+        color: red;
+        font-size: 60px;
+        border: 1px solid white;
+        padding:  10px 50px;
+        font-family: MyCustomFont;
+        height: 50px;
+        width: 300px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    .border-design {
+        border: 2px solid white;
+        width: 450px;
+        height: 250px;
+        margin: auto;
+        padding: 10px;
+        border-radius: 15px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+        align-items: center;
+    }
+</style>
+<body>
+    <div class="main-container">
+        <div class="border-design">
+            <span class="dateAndTime" id="date">DATEandTIME</span>
+            <span class="dateAndTime" id="time">DATEandTIME</span>
+        </div>
+        </div>
+    </div>
+
+    <script>
+        const dateElement = document.getElementById('date');
+        const timeElement = document.getElementById('time');
+
+        const updateDateTime = () => {
+            const now = new Date();
+            const date = now.getDate();
+            const month = now.getMonth() + 1;
+            const year = now.getFullYear();
+            dateElement.innerText = `${date} / ${month} / ${year}`;
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            const seconds = now.getSeconds();
+            timeElement.innerText = `${hours} : ${minutes} : ${seconds}`;
+            setTimeout(updateDateTime, 1000);
+        }
+        updateDateTime();
+    </script>
+    
+</body>
+</html>
